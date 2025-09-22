@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/txtStudentName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre del Alumno"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/card_data"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        app:cardCornerRadius="8dp"
+        app:cardElevation="4dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtStudentName">
+
+        <!-- GridLayout organiza los datos en una tabla limpia de 2 columnas -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:columnCount="2"
+            android:padding="16dp"
+            android:rowCount="5">
+
+            <!-- Fila 1: Posición -->
+            <TextView
+                android:layout_columnWeight="1"
+                android:text="📍 Posición (Lat, Lng):"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+            <TextView
+                android:id="@+id/txtCoordinates"
+                android:layout_columnWeight="1"
+                android:gravity="end"
+                android:text="---"
+                android:textSize="16sp"/>
+
+            <!-- Fila 2: Velocidad -->
+            <TextView
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:text="🚀 Velocidad:"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+            <TextView
+                android:id="@+id/txtSpeed"
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:gravity="end"
+                android:text="---"
+                android:textSize="16sp"/>
+
+            <!-- Fila 3: Pasos -->
+            <TextView
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:text="👟 Pasos (sesión):"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+            <TextView
+                android:id="@+id/txtSteps"
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:gravity="end"
+                android:text="---"
+                android:textSize="16sp"/>
+
+            <!-- Fila 4: Acelerómetro X, Y -->
+            <TextView
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:text="🎢 Accel. (X, Y):"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+            <TextView
+                android:id="@+id/txtAccelXY"
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:gravity="end"
+                android:text="---"
+                android:textSize="16sp"/>
+
+            <!-- Fila 5: Acelerómetro Z -->
+            <TextView
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:text="🎢 Accel. (Z):"
+                android:textStyle="bold"
+                android:textSize="16sp"/>
+            <TextView
+                android:id="@+id/txtAccelZ"
+                android:layout_marginTop="12dp"
+                android:layout_columnWeight="1"
+                android:gravity="end"
+                android:text="---"
+                android:textSize="16sp"/>
+
+        </GridLayout>
+
+    </androidx.cardview.widget.CardView>
+
+    <!-- TextView para mostrar el estado del servicio -->
+    <TextView
+        android:id="@+id/txtStatus"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Servicio detenido"
+        android:gravity="center"
+        android:textSize="14sp"
+        android:textStyle="italic"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/card_data" />
+
+    <!-- Botones de control -->
+    <Button
+        android:id="@+id/btnGetLocation"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Iniciar Monitoreo"
+        android:textSize="16sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txtStatus" />
+
+    <Button
+        android:id="@+id/btnVerEnMaps"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="Ver Ubicación en Maps"
+        android:enabled="false"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/btnGetLocation" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
